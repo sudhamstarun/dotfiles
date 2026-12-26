@@ -5,7 +5,9 @@
 *.backup
 *.bak
 *~
-nvim.backup.*/
+
+# tmux plugins (installed externally to ~/.tmux/plugins)
+tmux/tmux/plugins/
 
 # Sensitive files
 .env
