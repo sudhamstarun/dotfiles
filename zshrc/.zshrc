@@ -1,45 +1,35 @@
-# Initialize Starship prompt
+# Starship prompt
+export STARSHIP_CONFIG="$HOME/.config/starship.toml"
 eval "$(starship init zsh)"
-export STARSHIP_CONFIG=~/.config/starship.toml
 
-export PATH="/usr/local/Homebrew/bin:$PATH"
+# Homebrew
 export PATH="/opt/homebrew/bin:$PATH"
 
-export PATH="$HOME/.pyenv/bin:$PATH"
-eval "$(pyenv init --path)"
-eval "$(pyenv virtualenv-init -)"
-
-# >>> conda initialize >>>
-# !! Contents within this block are managed by 'conda init' !!
-__conda_setup="$('/Users/tarunsudhams/anaconda3/bin/conda' 'shell.zsh' 'hook' 2> /dev/null)"
-if [ $? -eq 0 ]; then
-    eval "$__conda_setup"
-else
-    if [ -f "/Users/tarunsudhams/anaconda3/etc/profile.d/conda.sh" ]; then
-        . "/Users/tarunsudhams/anaconda3/etc/profile.d/conda.sh"
-    else
-        export PATH="/Users/tarunsudhams/anaconda3/bin:$PATH"
-    fi
-fi
-unset __conda_setup
-# <<< conda initialize <<<
-
+# User local binaries (includes Antigravity CLI `agy`)
 export PATH="$HOME/.local/bin:$PATH"
 
-# opencode
-export PATH=/Users/tarunsudhams/.opencode/bin:$PATH
+# pyenv
+export PATH="$HOME/.pyenv/bin:$PATH"
+if command -v pyenv >/dev/null 2>&1; then
+    eval "$(pyenv init --path)"
+    eval "$(pyenv virtualenv-init -)"
+fi
 
-# bun completions
-[ -s "/Users/tarunsudhams/.bun/_bun" ] && source "/Users/tarunsudhams/.bun/_bun"
-
-# bun
+# Bun
 export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
+[ -s "$BUN_INSTALL/_bun" ] && source "$BUN_INSTALL/_bun"
 
-export PATH="/Users/tarunsudhams/.opencode/bin:$PATH"
+# LM Studio CLI
+export PATH="$PATH:$HOME/.lmstudio/bin"
 
-export EDITOR="hx"
-export VISUAL="hx"
+# Default editor
+export EDITOR="nvim"
+export VISUAL="nvim"
 
-# Show hidden files by default in ls
+# Aliases
 alias ls='ls -la'
+alias v='nvim'
+alias ta='tmux attach'
+alias tl='tmux ls'
+alias tn='tmux new-session -s'
