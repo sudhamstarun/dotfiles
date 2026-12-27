@@ -95,7 +95,6 @@ dotfiles/
 │   └── starship.toml
 ├── zshrc/
 │   └── .zshrc
-├── .stowrc
 ├── setup.sh
 └── README.md
 ```
