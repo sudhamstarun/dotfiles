@@ -1,6 +1,17 @@
+<div align="center">
+
 # Dotfiles
 
-Personal macOS development environment centered around **Ghostty**, **tmux**, **Neovim**, and **Zsh** with **Starship** — unified under the **Catppuccin Mocha** theme.
+**Personal macOS dev environment — Ghostty, tmux, Neovim, Zsh & Starship themed with Catppuccin Mocha.**
+
+[![macOS](https://img.shields.io/badge/macOS-000000?style=flat-square&logo=apple&logoColor=white)](#)
+[![Neovim](https://img.shields.io/badge/Neovim-57A143?style=flat-square&logo=neovim&logoColor=white)](#neovim)
+[![tmux](https://img.shields.io/badge/tmux-1BB91F?style=flat-square&logo=tmux&logoColor=white)](#tmux)
+[![Theme: Catppuccin Mocha](https://img.shields.io/badge/Theme-Catppuccin%20Mocha-cba6f7?style=flat-square)](https://github.com/catppuccin/catppuccin)
+
+</div>
+
+---
 
 ## Quick Start
 
