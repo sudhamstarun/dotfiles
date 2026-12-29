@@ -25,7 +25,7 @@ fi
 
 echo "Stowing configs..."
 mkdir -p ~/.config
-stow -R -t ~/.config ghostty tmux nvim starship
+stow -R -t ~/.config ghostty tmux nvim starship tinycast
 stow -R -t ~ zshrc pi
 
 echo "Setting pi theme to Catppuccin Mocha..."
@@ -63,12 +63,12 @@ echo "Syncing Neovim plugins..."
 nvim --headless "+Lazy! sync" +qa
 
 if [ "$(uname -s)" = "Darwin" ]; then
-  if [ ! -d "/Applications/PaneOpen.app" ] || ! command -v paneopen >/dev/null 2>&1; then
-    echo "Installing paneopen..."
-    curl -fsSL https://raw.githubusercontent.com/sudhamstarun/paneopen/main/scripts/install.sh | bash
+  if [ ! -d "/Applications/QuickPop.app" ] || ! command -v quickpop >/dev/null 2>&1; then
+    echo "Installing quickpop..."
+    curl -fsSL https://raw.githubusercontent.com/sudhamstarun/quickpop/main/scripts/install.sh | bash
   fi
-  echo "Configuring paneopen file handlers (Zed stays as fallback when no tmux session is attached)..."
-  paneopen setup --no-tmux
+  echo "Configuring quickpop file handlers (Zed stays as fallback when no tmux session is attached)..."
+  quickpop setup --no-tmux
 fi
 
 echo "Done! Reload Ghostty (Cmd+Shift+,) and run 'exec zsh' to apply shell changes."
