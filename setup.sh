@@ -14,7 +14,6 @@ brew "fd"
 brew "tree-sitter-cli"
 brew "starship"
 brew "stow"
-brew "duti"
 cask "zed"
 EOF
 
@@ -27,7 +26,25 @@ fi
 echo "Stowing configs..."
 mkdir -p ~/.config
 stow -R -t ~/.config ghostty tmux nvim starship
-stow -R -t ~ zshrc
+stow -R -t ~ zshrc pi
+
+echo "Setting pi theme to Catppuccin Mocha..."
+PI_SETTINGS="$HOME/.pi/agent/settings.json"
+if command -v python3 >/dev/null 2>&1; then
+  python3 - "$PI_SETTINGS" <<'PYEOF'
+import json, os, sys
+path = sys.argv[1]
+os.makedirs(os.path.dirname(path), exist_ok=True)
+settings = {}
+if os.path.isfile(path):
+    with open(path) as f:
+        settings = json.load(f)
+settings["theme"] = "catppuccin-mocha"
+with open(path, "w") as f:
+    json.dump(settings, f, indent=2)
+    f.write("\n")
+PYEOF
+fi
 
 echo "Installing TPM (Tmux Plugin Manager)..."
 TPM_DIR="$HOME/.tmux/plugins/tpm"
@@ -39,11 +56,13 @@ TMUX_PLUGIN_MANAGER_PATH="$HOME/.tmux/plugins" "$TPM_DIR/bin/install_plugins"
 echo "Syncing Neovim plugins..."
 nvim --headless "+Lazy! sync" +qa
 
-if [ -d "/Applications/Zed.app" ] && command -v duti >/dev/null 2>&1; then
-  echo "Setting Zed as default handler for markdown, shell, json, and text files..."
-  for uti in net.daringfireball.markdown public.shell-script public.json public.plain-text; do
-    duti -s dev.zed.Zed "$uti" editor
-  done
+if [ "$(uname -s)" = "Darwin" ]; then
+  if [ ! -d "/Applications/PaneOpen.app" ] || ! command -v paneopen >/dev/null 2>&1; then
+    echo "Installing paneopen..."
+    curl -fsSL https://raw.githubusercontent.com/sudhamstarun/paneopen/main/scripts/install.sh | bash
+  fi
+  echo "Configuring paneopen file handlers (Zed stays as fallback when no tmux session is attached)..."
+  paneopen setup --no-tmux
 fi
 
 echo "Done! Reload Ghostty (Cmd+Shift+,) and run 'exec zsh' to apply shell changes."

@@ -25,6 +25,7 @@ Uses GNU Stow to symlink configs:
 - `nvim/` → `~/.config/nvim/` (`init.lua`, `lua/`)
 - `starship/` → `~/.config/starship.toml`
 - `zshrc/` → `~/.zshrc`
+- `pi/` → `~/.pi/` (Catppuccin Mocha theme for the pi harness)
 
 ## Components
 
@@ -36,6 +37,7 @@ Uses GNU Stow to symlink configs:
 | **Starship** | Shell prompt (minimal left, context right) | `catppuccin_mocha` palette |
 | **Zsh** | Shell (`EDITOR=nvim`, `agy`, pyenv, bun) | Inherits Ghostty palette |
 | **Antigravity CLI (`agy`)** | AI coding assistant | Run `/theme` inside `agy` and select **Catppuccin Mocha** |
+| **pi harness** | AI coding agent | `catppuccin-mocha` custom theme (stowed from `pi/`) |
 
 ## Ghostty
 
@@ -106,6 +108,8 @@ dotfiles/
 │   └── starship.toml
 ├── zshrc/
 │   └── .zshrc
+├── pi/.pi/agent/themes/
+│   └── catppuccin-mocha.json
 ├── setup.sh
 └── README.md
 ```
