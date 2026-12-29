@@ -14,6 +14,8 @@ brew "fd"
 brew "tree-sitter-cli"
 brew "starship"
 brew "stow"
+brew "duti"
+cask "zed"
 EOF
 
 echo "Ensuring Ghostty uses XDG config (~/.config/ghostty/config.ghostty)..."
@@ -36,5 +38,12 @@ TMUX_PLUGIN_MANAGER_PATH="$HOME/.tmux/plugins" "$TPM_DIR/bin/install_plugins"
 
 echo "Syncing Neovim plugins..."
 nvim --headless "+Lazy! sync" +qa
+
+if [ -d "/Applications/Zed.app" ] && command -v duti >/dev/null 2>&1; then
+  echo "Setting Zed as default handler for markdown, shell, json, and text files..."
+  for uti in net.daringfireball.markdown public.shell-script public.json public.plain-text; do
+    duti -s dev.zed.Zed "$uti" editor
+  done
+fi
 
 echo "Done! Reload Ghostty (Cmd+Shift+,) and run 'exec zsh' to apply shell changes."
