@@ -37,8 +37,14 @@ path = sys.argv[1]
 os.makedirs(os.path.dirname(path), exist_ok=True)
 settings = {}
 if os.path.isfile(path):
-    with open(path) as f:
-        settings = json.load(f)
+    try:
+        with open(path) as f:
+            settings = json.load(f)
+        if not isinstance(settings, dict):
+            settings = {}
+    except (json.JSONDecodeError, ValueError):
+        print(f"Warning: {path} is not valid JSON; recreating it.")
+        settings = {}
 settings["theme"] = "catppuccin-mocha"
 with open(path, "w") as f:
     json.dump(settings, f, indent=2)
