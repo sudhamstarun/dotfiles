@@ -20,9 +20,6 @@ export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
 [ -s "$BUN_INSTALL/_bun" ] && source "$BUN_INSTALL/_bun"
 
-# LM Studio CLI
-export PATH="$PATH:$HOME/.lmstudio/bin"
-
 # Default editor
 export EDITOR="nvim"
 export VISUAL="nvim"
