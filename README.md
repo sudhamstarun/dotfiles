@@ -26,6 +26,7 @@ Uses GNU Stow to symlink configs:
 - `starship/` → `~/.config/starship.toml`
 - `zshrc/` → `~/.zshrc`
 - `pi/` → `~/.pi/` (Catppuccin Mocha theme for the pi harness)
+- `antigravity/` → `~/.gemini/config/rules/` (default global rules for Antigravity, e.g. `ste100.md`)
 
 ## Components
 
@@ -110,6 +111,8 @@ dotfiles/
 │   └── .zshrc
 ├── pi/.pi/agent/themes/
 │   └── catppuccin-mocha.json
+├── antigravity/.gemini/config/rules/
+│   └── ste100.md
 ├── setup.sh
 └── README.md
 ```

@@ -26,7 +26,7 @@ fi
 echo "Stowing configs..."
 mkdir -p ~/.config
 stow -R -t ~/.config ghostty tmux nvim starship tinycast
-stow -R -t ~ zshrc pi
+stow -R -t ~ zshrc pi antigravity
 
 echo "Setting pi theme to Catppuccin Mocha..."
 PI_SETTINGS="$HOME/.pi/agent/settings.json"
