@@ -24,6 +24,9 @@ export PATH="$BUN_INSTALL/bin:$PATH"
 export EDITOR="nvim"
 export VISUAL="nvim"
 
+# Splash local server port (avoids Atrium on 8000)
+export SPLASH_PORT=8080
+
 # Aliases
 alias ls='ls -la'
 alias v='nvim'
