@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Hide the macOS menu bar on AC power; keep it visible on battery (desktop and full screen).
+set -euo pipefail
+
+STATE_FILE="${TMPDIR:-/tmp}/menubar-by-power.state"
+
+power_info="$(pmset -g batt)"
+if [[ "$power_info" == *"AC Power"* ]]; then
+    target="ac"
+    autohide="true"
+    visible_fullscreen="false"
+elif [[ "$power_info" == *"Battery Power"* ]]; then
+    target="battery"
+    autohide="false"
+    visible_fullscreen="true"
+else
+    exit 0
+fi
+
+# Only toggle when the power source changes so manual overrides stick.
+if [[ -f "$STATE_FILE" ]] && [[ "$(cat "$STATE_FILE")" == "$target" ]]; then
+    exit 0
+fi
+
+defaults write -g AppleMenuBarVisibleInFullscreen -bool "$visible_fullscreen"
+osascript -e "tell application \"System Events\" to tell dock preferences to set autohide menu bar to ${autohide}"
+printf '%s\n' "$target" > "$STATE_FILE"

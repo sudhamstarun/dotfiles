@@ -81,6 +81,13 @@ echo "Syncing Neovim plugins..."
 nvim --headless "+Lazy! sync" +qa
 
 if [ "$(uname -s)" = "Darwin" ]; then
+  echo "Stowing macOS automation..."
+  stow -R -t ~ macos
+  PLIST_PATH="$HOME/Library/LaunchAgents/com.user.menubar-by-power.plist"
+  UID_NUM="$(id -u)"
+  launchctl bootout "gui/$UID_NUM/com.user.menubar-by-power" 2>/dev/null || true
+  launchctl bootstrap "gui/$UID_NUM" "$PLIST_PATH" 2>/dev/null || true
+
   if [ ! -d "/Applications/QuickPop.app" ] || ! command -v quickpop >/dev/null 2>&1; then
     echo "Installing quickpop..."
     curl -fsSL https://raw.githubusercontent.com/sudhamstarun/quickpop/main/scripts/install.sh | bash
