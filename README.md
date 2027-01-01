@@ -38,7 +38,7 @@ Uses GNU Stow to symlink configs:
 | **Starship** | Shell prompt (minimal left, context right) | `catppuccin_mocha` palette |
 | **Zsh** | Shell (`EDITOR=nvim`, `agy`, pyenv, bun) | Inherits Ghostty palette |
 | **Antigravity CLI (`agy`)** | AI coding assistant | Run `/theme` inside `agy` and select **Catppuccin Mocha** |
-| **pi harness** | AI coding agent | `catppuccin-mocha` custom theme (stowed from `pi/`) |
+| **pi harness** | AI coding agent | `catppuccin-mocha` theme + `pi-agent-browser-native` (installed by `setup.sh`) |
 
 ## Ghostty
 

@@ -52,6 +52,24 @@ with open(path, "w") as f:
 PYEOF
 fi
 
+if command -v npm >/dev/null 2>&1; then
+  if ! command -v agent-browser >/dev/null 2>&1; then
+    echo "Installing agent-browser CLI..."
+    npm install -g agent-browser --allow-scripts=agent-browser
+  fi
+  if [ -z "$(find "$HOME/.agent-browser/browsers" -maxdepth 1 -name 'chrome-*' 2>/dev/null)" ]; then
+    echo "Installing Chrome for Testing via agent-browser..."
+    agent-browser install
+  fi
+fi
+
+if command -v pi >/dev/null 2>&1; then
+  if ! grep -q "pi-agent-browser-native" "$PI_SETTINGS" 2>/dev/null; then
+    echo "Installing pi-agent-browser-native for pi..."
+    pi install npm:pi-agent-browser-native
+  fi
+fi
+
 echo "Installing TPM (Tmux Plugin Manager)..."
 TPM_DIR="$HOME/.tmux/plugins/tpm"
 if [ ! -d "$TPM_DIR" ]; then
