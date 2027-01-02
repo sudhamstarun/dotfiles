@@ -27,6 +27,9 @@ export VISUAL="nvim"
 # Splash local server port (avoids Atrium on 8000)
 export SPLASH_PORT=8080
 
+# Machine-local secrets and overrides (untracked, e.g. HF_TOKEN)
+[ -f "$HOME/.zshrc.local" ] && source "$HOME/.zshrc.local"
+
 # Aliases
 alias ls='ls -la'
 alias v='nvim'
